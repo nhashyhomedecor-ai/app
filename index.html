@@ -23,6 +23,12 @@ html,body{margin:0;height:100%;background:#f4eee5;overflow:hidden}
 <div id="cho"><img src="icon-192.png" alt=""><span>Đang mở NHÀ SHY…</span></div>
 <iframe id="app" src="https://script.google.com/macros/s/AKfycbzIX5jfyIG4ZLHLCKQ2RaXC7vk2fPijo6u067p-wpmrMCYWH3GKTZlKGf0YiOH8L4Gt/exec" allow="camera; microphone; geolocation; clipboard-write" title="NHÀ SHY"></iframe>
 <script>
+// Nhớ đăng nhập giùm app: app (chạy trong khung Google) gửi "vé đăng nhập" lên đây để lưu, mở lại app thì trả về.
+var K='nhashy-phien';
+addEventListener('message',function(e){var d=e.data;if(!d||d.ns!=='nhashy')return;
+  if(!/\.googleusercontent\.com$/.test(e.origin)&&e.origin!=='https://script.google.com')return;
+  try{if(d.luu)localStorage.setItem(K,JSON.stringify(d.luu));if(d.xoa)localStorage.removeItem(K);
+    if(d.xin){var p=localStorage.getItem(K);if(p&&e.source)e.source.postMessage({ns:'nhashy',phien:JSON.parse(p)},e.origin)}}catch(x){}});
 document.getElementById('app').addEventListener('load',function(){var c=document.getElementById('cho');c.style.opacity=0;setTimeout(function(){c.remove()},500)});
 </script>
 </body>
